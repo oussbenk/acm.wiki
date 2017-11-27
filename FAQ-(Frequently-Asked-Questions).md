@@ -17,7 +17,7 @@ Avoir Java :coffee: installé sur votre machine :
 Une fois le dossier PC^2 est décompressé sur votre disque dur, aller au dossier PC^2 en ligne de commande.
 
 ### Sous Windows
-Exemple: supposons avoir l'arborescence suivante:
+Exemple : supposons avoir l'arborescence suivante:
 
     D:\nom_dossier\
        |_ bin\
@@ -31,7 +31,7 @@ Exemple: supposons avoir l'arborescence suivante:
 3. Lancer le programme `pc2team.bat` depuis le dossier PC^2 (sans accéder au dossier `bin`) en tapant : `.\bin\pc2team.bat`
 
 ### Sous Linux
-Exemple: supposons avoir l'arborescence suivante:
+Exemple : supposons avoir l'arborescence suivante:
 
     ~/nom_dossier/
        |_ bin/
@@ -56,7 +56,7 @@ Le nom du fichier source n'est pas important (vous pouvez l'appeler `main.c`, `A
 
 Une fois une soumission (ou run) est envoyée, **il faut attendre la réponse définitive des juges**.
 
-🚫 L'envoi des plusieurs runs par problème ralentit le processus de jugement et encombre la file d'attente. Ne refaire l'envoi que s'il y a eu une mise à jour sur le code source.
+🚫 L'envoi de plusieurs runs par problème ralentit le processus de jugement et encombre la file d'attente. Ne refaire l'envoi que s'il y a eu une mise à jour sur le code source.
 
 ## Q7) Puis-je recevoir une réponse "_Compilation Error_" du serveur même si mon code compile sur ma machine?
 OUI dans quelques cas, si les bonnes pratiques du langage ne sont pas respectées.
@@ -69,7 +69,7 @@ for(int i; i<10; i++){ //interdit en norme ANSI-C
 
 Le serveur PC^2 compile avec la norme ANSI-C sans ajout d'options avec la commande `gcc`.
 
-Une liste (non exhaustive) des erreurs les plus communes peut être consultée [ici](https://github.com/oussbenk/acm/wiki/Bad-Coding-Practices-(langage-C)).
+⚠️ Une liste (non exhaustive) des erreurs les plus communes peut être consultée [dans ce lien](https://github.com/oussbenk/acm/wiki/Bad-Coding-Practices-(langage-C)).
 
 ## Q8) Puis-je recevoir une réponse "_Wrong Answer_" automatique du serveur et mon run est correcte?
 OUI dans quelques cas. Le serveur envoie une réponse automatique (marqué comme _Prelimenary_) en examinant les différences entre votre output et le résultat attendu tel que configuré. Ainsi, un espace non visible en fin de ligne ou un retour à la ligne en extra dans la fin du résultat rend les deux outputs non identiques.
@@ -80,11 +80,11 @@ OUI, éventuellement si d'autres cas de test ne sont pas pris en compte. Le serv
 ## Q10) Dois-je proposer une solution optimale?
 Oui (**pour être un bon futur ingénieur** :1st_place_medal:) mais **pas nécessairement** si votre code peut s'exécuter en moins de 10s (c'est généralement le cas sur un jeu de données limité avec des contraintes qui ne sont pas grandes).
 
-Dans le cas contraire, une erreur de type "_Time Limit Exceeded_" sera envoyée.
+Dans le cas contraire, une erreur de type "_Time Limit Exceeded_" 🕙 sera envoyée.
 
 ## Q11) Comment poser des questions?
-Utiliser l'envoi de _clarification_ (menu: "_Request Clarification_") sur le programme PC^2.
+Utiliser l'envoi de _clarification_ (menu: "_Request Clarification_" 🆘) sur le programme PC^2.
 
 ## Q12) Je n'arrive pas à comprendre tous les termes en anglais, comment faire?
-Un dictionnaire (en format papier) peut être apporté avec vous. Sinon, essayer d'ignorer les détails de l'histoire qui sont racontés dans le début de l'énoncé. L'essentiel peut être compris en parcourant l'énoncé de façon globale.
+Un dictionnaire (en format papier 📄) peut être apporté avec vous. Sinon, essayer d'ignorer les détails de l'histoire racontée dans le début de l'énoncé. L'essentiel peut être compris en parcourant l'énoncé du problème de façon globale.
 
