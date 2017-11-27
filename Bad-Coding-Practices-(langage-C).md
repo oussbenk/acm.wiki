@@ -1,4 +1,6 @@
-Ceci est une liste **non exhaustive** de mauvaises pratiques de codage en langage C.
+Ceci est une liste **non exhaustive** de mauvaises pratiques de programmation en langage C.
+
+La norme ANSI-C (dite aussi norme C-89) est la norme recommandée.
 
 ## 1. Déclaration de variable lors de l'utilisation des blocs d'instructions
 En langage C (norme ANSI-C dite aussi C-89), il est interdit de déclarer le type du compteur dans la boucle `for`. 
@@ -25,7 +27,28 @@ En C, **il n'existe pas de type booléen**. L'utilisation de la bibliothèque `<
 
 Cependant, **ceci est non conforme à la norme ANSI-C**.
 
-## 4. Utilisation de `getchar` en fin du programme
+## 4. Utilisation des chaînes de caractères
+En C, une chaîne de caractères est déclarée en tant que tableau de caractères.
+
+⚠️ Le dernier caractère du tableau doit être `'\0'`.
+
+```c
+// exemples avec initialisation
+char ch1[] = "abcd";  // la taille du tableau sera = 5
+   // ou
+char ch2[5] = "abcd";  // dernier caractère '\0'
+   // ou
+char ch3[] = {'a', 'b', 'c', 'd', '\0'};
+
+// exemple sans initialisation
+char ch4[20];      // au maximum la longueur de la chaîne sera = 20
+scanf("%s", ch4);  // lit les caractères sur une ligne jusqu'à rencontre du premier espace (pareil pour lecture du fichier avec "fscanf")
+gets(ch4);         // lit la totalité de ligne; même si la ligne contient un ou plusieurs espaces (pareil pour lecture du fichier avec "fgets")
+```
+
+🚫  Le type `string` est propre au langage C++ !
+
+## 5. Utilisation de `getchar` en fin du programme
 Eviter l'utilisation de `getchar()` (attente de saisie d'un caractère pour sortir de la console) en fin du programme main.
 
 Ceci conduit à une attente d'exécution sur le serveur PC^2 et à un **dépassement de temps d'exécution permis** (l'erreur "_Time Limit Exceeded_" sera envoyée).
