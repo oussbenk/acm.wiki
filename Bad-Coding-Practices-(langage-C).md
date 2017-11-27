@@ -8,6 +8,7 @@ Ceci est accepté dans le langage C++ (voire la norme C-99) et peut passer duran
 ```c
 for(int i; i<10; i++){   //interdit en norme ANSI-C
 ```
+Les variables doivent être déclarées en premier lieu avant d'être utilisées.
 
 ## 2. Déclaration de tableau avec une taille variable
 ```c
