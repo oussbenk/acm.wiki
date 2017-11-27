@@ -69,7 +69,7 @@ for(int i; i<10; i++){ //interdit en norme ANSI-C
 
 Le serveur PC^2 compile avec la norme ANSI-C sans ajout d'options avec la commande `gcc`.
 
-Une liste (non exhaustive) des erreurs les plus communes peut être consultée ici.
+Une liste (non exhaustive) des erreurs les plus communes peut être consultée [ici](https://github.com/oussbenk/acm/wiki/Bad-Coding-Practices-(langage-C)).
 
 ## Q8) Puis-je recevoir une réponse "_Wrong Answer_" automatique du serveur et mon run est correcte?
 OUI dans quelques cas. Le serveur envoie une réponse automatique (marqué comme _Prelimenary_) en examinant les différences entre votre output et le résultat attendu tel que configuré. Ainsi, un espace non visible en fin de ligne ou un retour à la ligne en extra dans la fin du résultat rend les deux outputs non identiques.
