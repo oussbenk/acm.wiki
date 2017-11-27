@@ -52,7 +52,7 @@ Le nom du fichier source n'est pas important (vous pouvez l'appeler `main.c`, `A
 **Seul le fichier source** est demandé lors de l'envoi.
 
 ## Q6) Dois-je envoyer plusieurs soumissions (run) pour le même problème?
-Impérativement **NON**. Il ne s'agit pas d'un tirage au sort pour augmenter les chances de gagner au loto.
+**Impérativement NON**. Il ne s'agit pas d'un tirage au sort pour augmenter les chances de gagner au loto 🎲.
 
 Une fois une soumission (ou run) est envoyée, **il faut attendre la réponse définitive des juges**.
 
@@ -78,7 +78,7 @@ OUI dans quelques cas. Le serveur envoie une réponse automatique (marqué comme
 OUI, éventuellement si d'autres cas de test ne sont pas pris en compte. Le serveur est toujours configuré avec un jeu de test (input/output) différent de celui qui est dans l'énoncé des problèmes (autre nombre de _test cases_, autres exemples de données, test des limites des contraintes, etc.).
 
 ## Q10) Dois-je proposer une solution optimale?
-Oui (**pour être un bon futur ingénieur** :1st_place_medal: ) mais **pas nécessairement** si votre code peut s'exécuter en moins de 10s (c'est généralement le cas sur un jeu de données limité avec des contraintes qui ne sont pas grandes).
+Oui (**pour être un bon futur ingénieur** :1st_place_medal:) mais **pas nécessairement** si votre code peut s'exécuter en moins de 10s (c'est généralement le cas sur un jeu de données limité avec des contraintes qui ne sont pas grandes).
 
 Dans le cas contraire, une erreur de type "_Time Limit Exceeded_" sera envoyée.
 
