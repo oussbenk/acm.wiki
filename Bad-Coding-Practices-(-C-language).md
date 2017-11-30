@@ -8,7 +8,7 @@ En langage C (norme ANSI-C dite aussi C-89), il est interdit de déclarer le typ
 Ceci est accepté dans le langage C++ (voire la norme C-99) et peut passer durant la compilation sur votre machine.
 
 ```c
-for(int i; i<10; i++){   //interdit en norme ANSI-C
+for (int i; i<10; i++){   //interdit en norme ANSI-C
 ```
 Les variables doivent être déclarées en premier lieu avant d'être utilisées.
 
@@ -52,3 +52,30 @@ gets(ch4);         // lit la totalité de ligne; même si la ligne contient un o
 Eviter l'utilisation de `getchar()` (attente de saisie d'un caractère pour sortir de la console) en fin du programme main.
 
 Ceci conduit à une attente d'exécution sur le serveur PC^2 et à un **dépassement de temps d'exécution permis** (l'erreur "_Time Limit Exceeded_" sera envoyée).
+
+## 6. Utilisation des accolades
+Il faut **délimiter les blocs (conditionnels et itératifs) avec des accolades**; même si le bloc contient une seule instruction. Ignorer les accolades de ses blocs augmente le risque de présence de bug dans des futures mises à jour du code.
+
+```c
+/* Ce code est fonctionnel (si les deux conditions contiennent une seule instruction).
+   Cependant, les bonnes pratiques de codage ne sont pas respectées! */
+if(x==1)
+   printf("Bonjour!");
+else
+   printf("Hello ");
+   printf("World!");  // Cette instruction n'est pas incluse dans else; elle sera exécutée en dehors du bloc conditionnel
+
+/* Ce code est meilleur en terme de bonne pratique */
+if(x==1){
+   printf("Bonjour!");
+} else {
+   printf("Hello ");
+   printf("World!");
+}
+```
+## 7. Indentation du code source
+Un **code non indenté est un code non lisible** et difficile à déboguer.
+
+ℹ️ L'IDE NetBeans inclue une fonctionnalité d'indentation automatique :
+* Clic droit (avec la souris) dans l'éditeur du code source; puis `Format`;
+* OU raccourci clavier `alt`+`shift`+`F`.
