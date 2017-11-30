@@ -1,7 +1,7 @@
 # I. Questions de configuration
 
 ## Q1) Quel logiciel à installer ?
-Un simple **IDE** qui supporte le langage C (environnement de développement intégré; ex. Netbeans, Codeblocks, DevC++) ou **un simple éditeur de texte** avec compilation en ligne de commande (`gcc -o nomProgramme nomCode.c`)
+Un simple **IDE** qui supporte le langage C (environnement de développement intégré; ex. Netbeans, Codeblocks, DevC++) ou **un simple éditeur de texte** avec compilation en ligne de commande (`gcc -LM -o nomProgramme nomCode.c`)
 
 ## Q2) De quoi j'ai besoin pour configurer le client PC^2?
 Avoir Java :coffee: installé sur votre machine :
@@ -67,7 +67,7 @@ OUI dans quelques cas, si les bonnes pratiques du langage ne sont pas respectée
 for(int i; i<10; i++){ //interdit en norme ANSI-C
 ```
 
-Le serveur PC^2 compile avec la norme ANSI-C sans ajout d'options avec la commande `gcc`.
+Le serveur PC^2 compile avec la norme ANSI-C avec la commande `gcc` (seule l'option `-LM` d'édition de lien avec la bibliothèque `<math.h>` est ajoutée).
 
 ⚠️ Une liste (non exhaustive) des erreurs les plus communes peut être consultée [dans ce lien](https://github.com/oussbenk/acm/wiki/Bad-Coding-Practices-(langage-C)).
 
