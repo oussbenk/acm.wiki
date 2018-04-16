@@ -1,5 +1,7 @@
 ## 1. Which collection should I use for solving a problem?
-To know which kind of collection (`List`, `Set`, `Map`, `Queue`, etc) is appropriate to solve the problem, you should figure out the characteristics and behaviors of each and the differences among them. You also need to know the pros and cons of each concrete implementation (`ArrayList`, `LinkedList`, `HashSet`, `TreeSet`, etc).
+To know which kind of collection (`List`, `Set`, `Map`, `Queue`, etc) is appropriate to solve the problem, you should figure out the characteristics and behaviors of each and the differences among them.
+
+You also need to know the pros and cons of each concrete implementation (`ArrayList`, `LinkedList`, `HashSet`, `TreeSet`, etc).
 Basically, you decide to choose a collection by answering the following questions:
 * Does it allow duplicate elements?
 * Does it accept null?
@@ -31,7 +33,7 @@ Almost concrete collection classes have an overloaded constructor that specifies
 ```java
 List<String> listNames = new ArrayList<String>(5000);
 ```
-This creates an array list that can hold 5000 elements initially. If you don't specify this number, than the array list itself will have to grow its internal array each time the current capacity is exceeded, which is inefficient. Therefore, consult Javadocs of each collection to know its default initial capacity so you can know whether you should explicitly specify the initial capacity or not.
+This creates an array list that can hold 5000 elements initially. If you don't specify this number, than the array list itself will have to grow its internal array each time the current capacity is exceeded, which is inefficient. Therefore, consult JavaDocs of each collection to know its default initial capacity so you can know whether you should explicitly specify the initial capacity or not.
 
 ## 4. Prefer `isEmpty()` over `size()`
 Avoid checking the emptiness of a collection like this:
@@ -46,7 +48,7 @@ if (!listStudents.isEmpty()) {
     // dos something if the list is not empty
 }
 ```
-There's no performance difference between `isEmpty()` and `size()`. The reason is for the readability of the code.
+**There's no performance difference** between `isEmpty()` and `size()`. The reason is for the readability of the code.
 
 ## 5. Do not use the classic for loop
 There’s nothing wrong if you write code to iterate a list collection like this:
@@ -64,13 +66,17 @@ for (Student aStudent : listStudents) {
 ```
 
 ## 6. Using `Arrays` and `Collections` utility classes
-Be aware that the Java Collections Framework provides two utility classes named `Arrays` and `Collections` which give us many useful functionalities. For example, the `Arrays.asList()` method returns a list collection containing the given elements, as you can see I used this method in many examples:
+Be aware that the Java Collections Framework provides two utility classes named `Arrays` and `Collections` which give us many useful functionalities. 
+
+For example, the `Arrays.asList()` method returns a list collection containing the given elements, as you can see I used this method in many examples:
 ```java
 List<String> listFruits = Arrays.asList("Apple", "Banana", "Orange");
 List<Integer> listIntegers = Arrays.asList(4, 5, 6, 3, 2, 1);
 List<Double> listDoubles = Arrays.asList(0.1, 1.2, 2.3, 3.4);
 ```
-And the `Collections` class provides various useful methods for **searching**, **minimum and maximum**, **sorting**, **modifying elements**, **reversing**, **rotating**, **shuffling**, ... in a collection (almost on lists). Therefore, remember to look at these two utility classes for reusable methods, before looking for other libraries or writing your own code.
+And the `Collections` class provides various useful methods for **searching**, **minimum and maximum**, **sorting**, **modifying elements**, **reversing**, **rotating**, **shuffling**, ... in a collection (almost on lists). 
+
+:warning: Therefore, remember to look at these two utility classes for reusable methods, before looking for other libraries or writing your own code.
 Read JavaDoc of Collections utility class for more details.
 ### Examples:
 ```java
@@ -95,7 +101,8 @@ numberSet.add("2"); // "2" is not added to the set because it exists
 numberSet.contains("3")  // returns true
 ```
 Popular implementation of `List` interface in Java includes `ArrayList`, `Vector` and `LinkedList`. While popular implementation of `Set` interface includes `HashSet`, `TreeSet` and `LinkedHashSet`.
-If an ascending order is aimed while adding elements, prefer using directly the `TreeSet` implementation instead of `HashSet` and `Collections.sort()` (see the decision diagram on the top of this page).
+
+:warning: If an ascending order is aimed while adding elements, prefer using directly the `TreeSet` implementation instead of `HashSet` and `Collections.sort()` (see the decision diagram on the top of this page).
 
 ## 8. What are `Map` useful for?
 `Map` interface is useful to map keys to values. A map cannot contain duplicate keys; each key can map to at most one value. Thus, `Map` in Java allows duplicate value which is fine with `List` which also allows duplicates but `Map` doesn't allow duplicate key.
@@ -118,7 +125,9 @@ for (String key : animals.keySet()) {
    System.out.println("Key: " + key + " Value: " + animals.get(key));
 }
 ```
-Notice that `get()` method looks into the `HashSet` and, if found, returns the value for the key. Be careful not to call the `get()` method on a key that does not exist. **An exception will be thrown**.
+Notice that `get()` method looks into the `HashSet` and, if found, returns the value for the key. 
+
+:warning: Be careful not to call the `get()` method on a key that does not exist. **An exception will be thrown**.
 
 We can use the `containsKey` to see if the key exists. It returns true if the key is found, and false otherwise.
 ```java
