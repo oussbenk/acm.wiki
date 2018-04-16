@@ -76,10 +76,78 @@ Read JavaDoc of Collections utility class for more details.
 ```java
 System.out.println("Maximum int element : " + Collections.max(listIntegers));  // prints 6
 Collections.rotate(listFruits,1);  // rotates the collection by distance +1 ["Orange", "Apple", "Banana"]
-Collections.sort(listIntegers);  // sort elements in ascendendant order [1, 2, 3, 4, 5, 6]
+Collections.sort(listIntegers);  // sort elements in ascending order [1, 2, 3, 4, 5, 6]
+Collections.sort(listIntegers, Collections.reverseOrder()); // sort in descending order
 Collections.swap(lisDoubles, 0, 2);  // swap two elements in index 0 and 2 [2.3, 1.2, 0.1, 3.4]
+```
+
+## 7. When should I use `Set` instead of `List`?
+Unlike List, Set doesn't keep insertion order and doesn't allow any duplicates as presented in the following example:
+```java
+ArrayList numbers = new ArrayList();
+numbers.add("1");
+numbers.add("2");
+numbers.add("3");
+numbers.add("2");
+//Converting ArrayList into HashSet in Java
+HashSet numberSet = new HashSet(numbers);  // the set contains ["1", "2", "3"]
+numberSet.add("2"); // "2" is not added to the set because it exists
+numberSet.contains("3")  // returns true
+```
+Popular implementation of `List` interface in Java includes `ArrayList`, `Vector` and `LinkedList`. While popular implementation of `Set` interface includes `HashSet`, `TreeSet` and `LinkedHashSet`.
+If an ascending order is aimed while adding elements, prefer using directly the `TreeSet` implementation instead of `HashSet` and `Collections.sort()` (see the decision diagram on the top of this page).
+
+## 8. What are `Map` useful for?
+`Map` interface is useful to map keys to values. A map cannot contain duplicate keys; each key can map to at most one value. Thus, `Map` in Java allows duplicate value which is fine with `List` which also allows duplicates but `Map` doesn't allow duplicate key.
+```java
+HashMap<String, String> animals = new HashMap<String, String>();
+animals.put("cat", "one");
+animals.put("dog", "two");
+animals.put("mouse", "one");
+
+// converting HashMap keys into ArrayList
+List<String> keyList = new ArrayList<String>(animals.keySet());
+System.out.println("List of keys" + keyList);  // ["cat", "dog", "mouse"]
+
+// converting HashMap Values into ArrayList
+List<String> valueList = new ArrayList<String>(animals.values());
+System.out.println("Size of Value list from Map: " + valueList.size());  // 3
+
+// iterating a map
+for (String key : animals.keySet()) {
+   System.out.println("Key: " + key + " Value: " + animals.get(key));
+}
+```
+Notice that `get()` method looks into the `HashSet` and, if found, returns the value for the key. Be careful not to call the `get()` method on a key that does not exist. **An exception will be thrown**.
+
+We can use the `containsKey` to see if the key exists. It returns true if the key is found, and false otherwise.
+```java
+if (animals.containsKey("cat")) {
+    System.out.println("cat was found");
+}
+```
+Notice also that `put()` will replace an existing value. But `putIfAbsent()` will not. It only adds the value to the `HashMap` if no key currently exists for it.
+```java
+animals.putIfAbsent("mouse", "three");
+```
+## 9. How to sort a Map?
+If the keys should be sorted, instead of using `HashMap`, it is recommended to use `TreeMap` implementation which ensures the insertion of keys in ascending order.
+
+Otherwise, a `HashMap` is unordered. It cannot be directly sorted, but we can sort its keys and process them (and their values) in order. We use `keySet `and add the keys to an `ArrayList`.
+```java
+// put keys into an ArrayList and sort it
+Set<String> set = animals.keySet();
+ArrayList<String> list = new ArrayList<String>();
+list.addAll(set);
+Collections.sort(list);
+
+// display sorted keys and their values
+for (String key : list) {
+    System.out.println(key + ": " + hash.get(key));
+}
 ```
 
 ### References
 * [http://www.codejava.net/java-core/collections/18-java-collections-and-generics-best-practices](http://www.codejava.net/java-core/collections/18-java-collections-and-generics-best-practices)
 * [http://codingraptor.com/java/core-java/sample-program-problem-solving-with-java-sets/](http://codingraptor.com/java/core-java/sample-program-problem-solving-with-java-sets/)
+* [https://en.proft.me/2013/11/3/java-collection-framework-cheat-sheet/](https://en.proft.me/2013/11/3/java-collection-framework-cheat-sheet/)
