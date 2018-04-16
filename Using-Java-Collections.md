@@ -139,7 +139,7 @@ Notice also that `put()` will replace an existing value. But `putIfAbsent()` wil
 ```java
 animals.putIfAbsent("mouse", "three");
 ```
-## 9. How to sort a Map?
+## 9. How to sort a `Map`?
 If the keys should be sorted, instead of using `HashMap`, it is recommended to use `TreeMap` implementation which ensures the insertion of keys in ascending order.
 
 Otherwise, a `HashMap` is unordered. It cannot be directly sorted, but we can sort its keys and process them (and their values) in order. We use `keySet `and add the keys to an `ArrayList`.
