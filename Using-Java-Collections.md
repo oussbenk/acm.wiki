@@ -154,6 +154,22 @@ for (String key : list) {
 }
 ```
 
+## 10. How to iterate over a `String` charachters easily?
+If you want to iterate over the characters in a `String` of text so that you can manipulate them at the character level, use a combination of String helper methods to gain access to the String at a character level. In the following example, the `String` named `str` is broken down using the `toCharArray()` method:
+```java
+String str = "Break down into chars";
+for (char chr:str.toCharArray()){
+    System.out.println(chr);
+}
+```
+The same strategy could be used with the traditional version of the for loop. An index could be created that would allow access to each character of the String using the `charAt()` method. This second example, using the traditional for loop, might perform faster.
+```java
+for (int x = 0; x <= str.length()-1; x++){
+   System.out.println(str.charAt(x));
+}
+```
+Note the first example using **`toCharArray()` generates a new character array**. This array can be sorted easily using `Arrays.sort()` utility class method.
+ 
 ### References
 * [http://www.codejava.net/java-core/collections/18-java-collections-and-generics-best-practices](http://www.codejava.net/java-core/collections/18-java-collections-and-generics-best-practices)
 * [http://codingraptor.com/java/core-java/sample-program-problem-solving-with-java-sets/](http://codingraptor.com/java/core-java/sample-program-problem-solving-with-java-sets/)
