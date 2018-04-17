@@ -169,7 +169,9 @@ for (int x = 0; x <= str.length()-1; x++){
 }
 ```
 Note the first example using **`toCharArray()` generates a new character array**. This array can be sorted easily using `Arrays.sort()` utility class method.
- 
+
+## 11. What is the difference between `Collection` and `Collections`?
+`Collection` is an interface whereas `Collections` is a class. `Collection` interface provides normal functionality of data structure to `List`, `Set` and `Queue`. But, `Collections` is a utility class used to sort and synchronize collection elements.
 ### References
 * [http://www.codejava.net/java-core/collections/18-java-collections-and-generics-best-practices](http://www.codejava.net/java-core/collections/18-java-collections-and-generics-best-practices)
 * [http://codingraptor.com/java/core-java/sample-program-problem-solving-with-java-sets/](http://codingraptor.com/java/core-java/sample-program-problem-solving-with-java-sets/)
