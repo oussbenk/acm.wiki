@@ -127,8 +127,6 @@ for (String key : animals.keySet()) {
 ```
 Notice that `get()` method looks into the `HashSet` and, if found, returns the value for the key. 
 
-:warning: Be careful not to call the `get()` method on a key that does not exist. **An exception will be thrown**.
-
 We can use the `containsKey` to see if the key exists. It returns true if the key is found, and false otherwise.
 ```java
 if (animals.containsKey("cat")) {
