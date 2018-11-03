@@ -79,3 +79,13 @@ Un **code non indenté est un code non lisible** et difficile à déboguer.
 ℹ️ L'IDE NetBeans inclue une fonctionnalité d'indentation automatique :
 * Clic droit (avec la souris) dans l'éditeur du code source; puis `Format`;
 * OU raccourci clavier `alt`+`shift`+`F`.
+
+## 8. Utilisation de bibliothèque non standard
+L'utilisation de bibliothèques hors norme induit à avoir un code non portable qui ne peut pas être compilé sur d'autres systèmes.
+
+La bibliothèque `<conio.h>` est un exemple de bibliothèque compatible Windows et non compatible avec Linux.
+
+## 9. Nommer le fichier source avec des espaces ou caractères spéciaux
+Eviter l'utilisation des espaces et des caractères spéciaux dans les noms des fichiers sources.
+
+Ceci conduit à une erreur de compilation sur le serveur PC^2 (l'erreur "_Compilation Error_" sera envoyée).
